@@ -125,6 +125,7 @@ exportTemplate <- function(template, directory) {
   }
 }
 exportTheme <- function(theme, directory) {
+  theme$path <- NULL
   yaml::write_yaml(x = theme, file = file.path(directory, "_brand.yml"))
 }
 exportData <- function(result, preprocess, directory) {
