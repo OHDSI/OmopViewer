@@ -2,6 +2,7 @@
 
 S3method(print,omopviewer_panel)
 export(defaultPanels)
+export(downloadPlot)
 export(exportStaticApp)
 export(getPanel)
 export(launchDynamicApp)

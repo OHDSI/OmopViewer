@@ -53,6 +53,7 @@ reference:
   - omopViewerPanels
 - subtitle: Utility functions
 - contents:
+  - downloadPlot
   - panelDetailsFromResult
   - omopViewerResults
   - omopViewerThemes
