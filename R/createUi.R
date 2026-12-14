@@ -76,7 +76,7 @@ writeUiPanels <- function(panelDetails, updateButtons) {
       if (identical(x$ui, "survival")) {
         return(writeSurvivalUiPanel(x, nm, updateButtons))
       }
-      ub <- updateButtonUi(updateButtons, nm)
+      ub <- paste0(updateButtonUi(updateButtons, nm), panelDataDownloadUi(nm), ",\n")
       if (length(x$filters) > 0) {
         sidebar <- writeSidebar(filters = x$filters, position = "left", code = ub) |>
           paste0(",")
