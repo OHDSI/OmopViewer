@@ -1488,7 +1488,7 @@ conceptCountsPanel <- list(
       ),
       download = list(
         label = "Download csv",
-        render = "<reactive_data> |>
+        render = "<filtered_data> |>
     readr::write_csv(file = file)",
         filename = "concept_id_counts.csv"
       )
