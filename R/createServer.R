@@ -59,6 +59,7 @@ createServer <- function(panelDetails, data, updateButtons) {
           updateButtons = updateButtons
         ),
         writeFilterData(x = x, nm = nm, data = data, updateButtons = updateButtons),
+        panelDataDownloadServer(nm, paste0(x$filter_function, "()"), updateButtons),
         writeContentServer(content = x$content, data = data)
       ) |>
         paste0(collapse = "\n")

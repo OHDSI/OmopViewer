@@ -979,7 +979,7 @@ snapshotPanel <- list(
   )
 )
 ## summarise observation period ----
-observationPeriodPanel <- list(
+observationPeriodPanel <- list( 
   title = "Observation period Summary",
   icon = "eye",
   data = list(result_type = "summarise_observation_period"),

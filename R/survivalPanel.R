@@ -97,6 +97,7 @@ writeSurvivalUiPanel <- function(x, nm, updateButtons) {
 
   leftFilters <- c(
     updateButton,
+    panelDataDownloadUi(nm),
     survivalPicker(nm, "cdm_name", "CDM name"),
     survivalPicker(nm, "target_cohort", "Target cohort"),
     if (hasNonAttrition) {
@@ -267,6 +268,13 @@ writeSurvivalServer <- function(x, nm, data, updateButtons) {
     paste0("# ", nm, " -----"),
     writeUpdateDataMessage(nm = nm, filters = x$filters, updateButtons = updateButtons),
     survivalServerCore(nm, data, updateButtons),
+    panelDataDownloadServer(nm, paste0(
+      'omopgenerics::bind(lapply(c("survival_summary", "survival_events", ',
+      '"survival_estimates", "survival_attrition"), function(type) ',
+      'getSurvivalData(type, useStrata = type != "survival_attrition", ',
+      'useReason = type == "survival_attrition", ',
+      'useFollowUpSettings = type != "survival_attrition")))'
+    ), updateButtons),
     survivalContentServer(x$content)
   ) |>
     paste0(collapse = "\n")

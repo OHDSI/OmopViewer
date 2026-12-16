@@ -52,6 +52,7 @@ Imports:
     tidyr,
     usethis,
     visOmopResults (>= 1.4.0),
+    writexl,
     yaml
 Suggests:
     brand.yml,
@@ -78,6 +79,7 @@ Suggests:
     plotly,
     progress,
     reactable,
+    readxl,
     renv,
     rmarkdown,
     RPostgres,
